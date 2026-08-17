@@ -28,6 +28,14 @@ is for things you can see or feel when running the app.
   The setting explains the same thing where it appears, so a new checkbox in your
   settings is not a feature you have missed.
 
+### Fixed
+
+- **A Kobo that reports its reading position with a sub-second timestamp can
+  sync again.** Your reader tells the server when it last moved your place in a
+  book, and the server accepted that only when it was given to the whole
+  second. A Libra Colour sending it to the millisecond instead had every sync
+  rejected with a plain "Bad Request".
+
 ## [v4.1.37] - 2026-08-17
 
 ### Added

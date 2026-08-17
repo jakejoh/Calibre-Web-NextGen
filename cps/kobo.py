@@ -1732,7 +1732,7 @@ def HandleStateRequest(book_uuid):
             # Use the device's own timestamp so the GET response mirrors it back,
             # preventing the "newer PT" conflict popup. Official Kobo cloud does the same.
             lm_str = request_reading_state.get("LastModified")
-            request_lm = (datetime.strptime(lm_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            request_lm = (datetime.fromisoformat(lm_str).astimezone(timezone.utc)
                           if lm_str else datetime.now(timezone.utc))
             g.kobo_reading_state_lm = request_lm
 
